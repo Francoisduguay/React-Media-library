@@ -1,0 +1,6 @@
+// API publique de la feature books : le reste de l'application n'importe que d'ici.
+export { bookQueries } from "./api/queries";
+export type { Book } from "./api/schemas";
+export { GenreBadge } from "./components/GenreBadge";
+export { CatalogPage } from "./routes/CatalogPage";
+export { BookPage } from "./routes/BookPage";
