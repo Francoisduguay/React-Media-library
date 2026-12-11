@@ -1,9 +1,13 @@
 import type { QueryClient } from "@tanstack/react-query";
+import { lazy, Suspense } from "react";
 import { createBrowserRouter, data, Navigate, type RouteObject } from "react-router";
 import { LoginPage, RequireAuth } from "@/features/auth";
-import { BookPage, bookLoader, CatalogPage } from "@/features/books";
+import { BookPage, bookLoader, CatalogPage, loadAdminPage } from "@/features/books";
 import { LoansPage } from "@/features/loans";
 import { Spinner } from "@/shared/ui/Spinner";
+
+// Chargée à la demande : son code n'est téléchargé qu'à la première visite de /admin.
+const AdminPage = lazy(loadAdminPage);
 import { RootLayout } from "./RootLayout";
 import { RouteError } from "./RouteError";
 
@@ -26,6 +30,19 @@ export function createRoutes(queryClient: QueryClient): RouteObject[] {
             {
               element: <RequireAuth />,
               children: [{ path: "emprunts", element: <LoansPage /> }],
+            },
+            {
+              element: <RequireAuth role="admin" />,
+              children: [
+                {
+                  path: "admin",
+                  element: (
+                    <Suspense fallback={<Spinner />}>
+                      <AdminPage />
+                    </Suspense>
+                  ),
+                },
+              ],
             },
             {
               path: "*",
