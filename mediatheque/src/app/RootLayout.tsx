@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { Link, NavLink, Outlet, useNavigation } from "react-router";
 import { UserMenu, useAuthStore } from "@/features/auth";
+import { LoanCount } from "@/features/loans";
 import { ThemeToggle } from "@/features/theme";
 import { Spinner } from "@/shared/ui/Spinner";
 
@@ -25,6 +26,7 @@ export function RootLayout() {
           {user && (
             <NavLink to="/emprunts" className={navLinkClass}>
               Mes emprunts
+              <LoanCount userId={user.id} />
             </NavLink>
           )}
         </nav>

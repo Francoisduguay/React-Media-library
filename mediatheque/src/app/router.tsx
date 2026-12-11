@@ -2,7 +2,8 @@ import type { QueryClient } from "@tanstack/react-query";
 import { createBrowserRouter, data, Navigate, type RouteObject } from "react-router";
 import { LoginPage, RequireAuth } from "@/features/auth";
 import { BookPage, bookLoader, CatalogPage } from "@/features/books";
-import { Panel } from "@/shared/ui/Panel";
+import { LoansPage } from "@/features/loans";
+import { Spinner } from "@/shared/ui/Spinner";
 import { RootLayout } from "./RootLayout";
 import { RouteError } from "./RouteError";
 
@@ -12,6 +13,7 @@ export function createRoutes(queryClient: QueryClient): RouteObject[] {
       path: "/",
       element: <RootLayout />,
       errorElement: <RouteError />,
+      hydrateFallbackElement: <Spinner />, // premier chargement direct d'une route avec loader
       children: [
         {
           // Route sans path : ses erreurs s'affichent dans le layout, sous l'en-tête.
@@ -23,7 +25,7 @@ export function createRoutes(queryClient: QueryClient): RouteObject[] {
             { path: "login", element: <LoginPage /> },
             {
               element: <RequireAuth />,
-              children: [{ path: "emprunts", element: <Panel title="Mes emprunts">Bientôt ici.</Panel> }],
+              children: [{ path: "emprunts", element: <LoansPage /> }],
             },
             {
               path: "*",
