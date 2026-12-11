@@ -1,8 +1,13 @@
-import { Link, NavLink, Outlet } from "react-router";
+import { Suspense } from "react";
+import { Link, NavLink, Outlet, useNavigation } from "react-router";
+import { Spinner } from "@/shared/ui/Spinner";
 
 export function RootLayout() {
+  const isLoading = useNavigation().state === "loading";
+
   return (
     <>
+      {isLoading && <div className="fixed inset-x-0 top-0 h-0.5 bg-primary" />}
       <header className="flex items-center gap-6 border-b px-6 py-3">
         <Link to="/" className="text-lg font-bold">
           Médiathèque
@@ -17,7 +22,9 @@ export function RootLayout() {
         </nav>
       </header>
       <main>
-        <Outlet />
+        <Suspense fallback={<Spinner />}>
+          <Outlet />
+        </Suspense>
       </main>
     </>
   );

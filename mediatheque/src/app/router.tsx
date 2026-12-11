@@ -1,22 +1,31 @@
 import type { QueryClient } from "@tanstack/react-query";
-import { createBrowserRouter, Navigate, type RouteObject } from "react-router";
-import { BookPage, CatalogPage } from "@/features/books";
-import { NotFound } from "./NotFound";
+import { createBrowserRouter, data, Navigate, type RouteObject } from "react-router";
+import { BookPage, bookLoader, CatalogPage } from "@/features/books";
 import { RootLayout } from "./RootLayout";
 import { RouteError } from "./RouteError";
 
-// queryClient servira aux loaders (étape 9).
-export function createRoutes(_queryClient: QueryClient): RouteObject[] {
+export function createRoutes(queryClient: QueryClient): RouteObject[] {
   return [
     {
       path: "/",
       element: <RootLayout />,
       errorElement: <RouteError />,
       children: [
-        { index: true, element: <Navigate to="/catalogue" replace /> },
-        { path: "catalogue", element: <CatalogPage /> },
-        { path: "catalogue/:bookId", element: <BookPage /> },
-        { path: "*", element: <NotFound /> },
+        {
+          // Route sans path : ses erreurs s'affichent dans le layout, sous l'en-tête.
+          errorElement: <RouteError />,
+          children: [
+            { index: true, element: <Navigate to="/catalogue" replace /> },
+            { path: "catalogue", element: <CatalogPage /> },
+            { path: "catalogue/:bookId", element: <BookPage />, loader: bookLoader(queryClient) },
+            {
+              path: "*",
+              loader: () => {
+                throw data("Cette adresse ne mène nulle part.", { status: 404 });
+              },
+            },
+          ],
+        },
       ],
     },
   ];
