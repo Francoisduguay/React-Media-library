@@ -1,6 +1,8 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { createBrowserRouter, data, Navigate, type RouteObject } from "react-router";
+import { LoginPage, RequireAuth } from "@/features/auth";
 import { BookPage, bookLoader, CatalogPage } from "@/features/books";
+import { Panel } from "@/shared/ui/Panel";
 import { RootLayout } from "./RootLayout";
 import { RouteError } from "./RouteError";
 
@@ -18,6 +20,11 @@ export function createRoutes(queryClient: QueryClient): RouteObject[] {
             { index: true, element: <Navigate to="/catalogue" replace /> },
             { path: "catalogue", element: <CatalogPage /> },
             { path: "catalogue/:bookId", element: <BookPage />, loader: bookLoader(queryClient) },
+            { path: "login", element: <LoginPage /> },
+            {
+              element: <RequireAuth />,
+              children: [{ path: "emprunts", element: <Panel title="Mes emprunts">Bientôt ici.</Panel> }],
+            },
             {
               path: "*",
               loader: () => {
