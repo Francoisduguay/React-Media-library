@@ -1,3 +1,5 @@
+import { Button } from "./button";
+
 type Props = {
   error: unknown;
   onRetry?: () => void;
@@ -9,9 +11,9 @@ export function ErrorView({ error, onRetry }: Props) {
     <div role="alert" className="grid justify-items-start gap-2 rounded-xl border border-red-300 p-4 text-red-800">
       <p>{message}</p>
       {onRetry && (
-        <button type="button" className="rounded border px-3 py-1" onClick={onRetry}>
+        <Button variant="outline" onClick={onRetry}>
           Réessayer
-        </button>
+        </Button>
       )}
     </div>
   );

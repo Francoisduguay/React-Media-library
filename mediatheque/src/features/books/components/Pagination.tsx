@@ -1,3 +1,5 @@
+import { Button } from "@/shared/ui/button";
+
 type Props = {
   page: number;
   pages: number;
@@ -8,15 +10,15 @@ export function Pagination({ page, pages, onChange }: Props) {
   if (pages <= 1) return null;
   return (
     <nav aria-label="Pagination" className="flex items-center gap-4">
-      <button type="button" className="rounded border px-3 py-1 disabled:opacity-50" disabled={page <= 1} onClick={() => onChange(page - 1)}>
+      <Button variant="outline" disabled={page <= 1} onClick={() => onChange(page - 1)}>
         Précédente
-      </button>
+      </Button>
       <span>
         Page {page} sur {pages}
       </span>
-      <button type="button" className="rounded border px-3 py-1 disabled:opacity-50" disabled={page >= pages} onClick={() => onChange(page + 1)}>
+      <Button variant="outline" disabled={page >= pages} onClick={() => onChange(page + 1)}>
         Suivante
-      </button>
+      </Button>
     </nav>
   );
 }

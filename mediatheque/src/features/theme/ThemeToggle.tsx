@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useThemeStore } from "./store";
+import { Button } from "@/shared/ui/button";
 
 export function ThemeToggle() {
   const theme = useThemeStore((state) => state.theme);
@@ -11,8 +12,8 @@ export function ThemeToggle() {
   }, [theme]);
 
   return (
-    <button type="button" className="hover:underline" onClick={toggle}>
+    <Button variant="ghost" onClick={toggle}>
       {theme === "dark" ? "Thème clair" : "Thème sombre"}
-    </button>
+    </Button>
   );
 }

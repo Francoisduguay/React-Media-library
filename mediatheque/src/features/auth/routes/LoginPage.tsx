@@ -7,15 +7,16 @@ import { Panel } from "@/shared/ui/Panel";
 import { login } from "../api";
 import { safeRedirect } from "../redirect";
 import { useAuthStore } from "../store";
+import { Button } from "@/shared/ui/button";
 
 type LoginState = { error: string | null; email: string };
 
 function SubmitButton() {
   const { pending } = useFormStatus();
   return (
-    <button type="submit" className="justify-self-start rounded border px-3 py-1" disabled={pending}>
+    <Button type="submit" className="justify-self-start" disabled={pending}>
       {pending ? "Connexion…" : "Se connecter"}
-    </button>
+    </Button>
   );
 }
 

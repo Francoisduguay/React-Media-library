@@ -1,3 +1,4 @@
+import { cn } from "cn";
 import { Suspense } from "react";
 import { Link, NavLink, Outlet, useNavigation } from "react-router";
 import { UserMenu, useAuthStore } from "@/features/auth";
@@ -6,7 +7,7 @@ import { ThemeToggle } from "@/features/theme";
 import { Spinner } from "@/shared/ui/Spinner";
 
 const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-  isActive ? "font-semibold underline" : "hover:underline";
+  cn("hover:underline", isActive && "font-semibold underline");
 
 export function RootLayout() {
   const isLoading = useNavigation().state === "loading";

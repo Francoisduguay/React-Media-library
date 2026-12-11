@@ -4,6 +4,7 @@ import { HttpError } from "@/shared/api/http";
 import { Field } from "@/shared/ui/Field";
 import { useCreateBook } from "../api/mutations";
 import { BookInputSchema, GENRE_LABELS, GENRES, type Book, type BookInput } from "../api/schemas";
+import { Button } from "@/shared/ui/button";
 
 export function BookForm({ onCreated }: { onCreated: (book: Book) => void }) {
   const createBook = useCreateBook();
@@ -52,9 +53,9 @@ export function BookForm({ onCreated }: { onCreated: (book: Book) => void }) {
           {errors.root.message}
         </p>
       )}
-      <button type="submit" className="justify-self-start rounded border px-3 py-1" disabled={isSubmitting}>
+      <Button type="submit" className="justify-self-start" disabled={isSubmitting}>
         {isSubmitting ? "Enregistrement…" : "Ajouter"}
-      </button>
+      </Button>
     </form>
   );
 }

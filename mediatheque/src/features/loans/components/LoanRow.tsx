@@ -1,6 +1,8 @@
+import { cn } from "cn";
 import { Link } from "react-router";
 import { GenreBadge, type Book } from "@/features/books";
 import { daysUntil, formatDate, formatDueIn } from "@/shared/lib/format";
+import { Button } from "@/shared/ui/button";
 
 type Props = {
   book: Book;
@@ -18,18 +20,17 @@ export function LoanRow({ book, isReturning, onReturn }: Props) {
       </Link>
       <GenreBadge genre={book.genre} />
       {dueDate &&
-        (daysUntil(dueDate) < 0 ? (
-          <span className="text-red-700">
-            En retard : {formatDueIn(dueDate)} ({formatDate(dueDate)})
-          </span>
-        ) : (
-          <span>
-            À rendre {formatDueIn(dueDate)} ({formatDate(dueDate)})
-          </span>
-        ))}
-      <button type="button" className="ml-auto rounded border px-3 py-1" disabled={isReturning} onClick={onReturn}>
+        (() => {
+          const late = daysUntil(dueDate) < 0;
+          return (
+            <span className={cn(late && "font-medium text-destructive")}>
+              {late ? "En retard" : "À rendre"} {formatDueIn(dueDate)} ({formatDate(dueDate)})
+            </span>
+          );
+        })()}
+      <Button variant="outline" className="ml-auto" disabled={isReturning} onClick={onReturn}>
         Rendre
-      </button>
+      </Button>
     </li>
   );
 }

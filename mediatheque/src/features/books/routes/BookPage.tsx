@@ -7,6 +7,7 @@ import { useBorrowBook } from "../api/mutations";
 import { bookQueries } from "../api/queries";
 import { Availability } from "../components/Availability";
 import { GenreBadge } from "../components/GenreBadge";
+import { Button } from "@/shared/ui/button";
 
 function borrowErrorMessage(error: Error) {
   if (error instanceof HttpError && error.code === "already_borrowed") return "Quelqu'un vient d'emprunter ce livre.";
@@ -34,14 +35,12 @@ export function BookPage() {
 
       {book.borrowedBy === null &&
         (user ? (
-          <button
-            type="button"
-            className="rounded border px-3 py-1"
+          <Button
             disabled={borrow.isPending}
             onClick={() => borrow.mutate({ bookId: book.id, userId: user.id })}
           >
             {borrow.isPending ? "Emprunt…" : "Emprunter"}
-          </button>
+          </Button>
         ) : (
           <Link to={`/login?redirect=${encodeURIComponent(`/catalogue/${book.id}`)}`} className="underline">
             Se connecter pour emprunter

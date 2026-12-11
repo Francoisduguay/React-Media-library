@@ -5,6 +5,7 @@ import { bookQueries } from "../api/queries";
 import type { Book } from "../api/schemas";
 import { Availability } from "./Availability";
 import { GenreBadge } from "./GenreBadge";
+import { Button } from "@/shared/ui/button";
 
 export function BookCard({ book }: { book: Book }) {
   const [showDetails, setShowDetails] = useState(false);
@@ -28,14 +29,14 @@ export function BookCard({ book }: { book: Book }) {
       >
         Voir la fiche
       </Link>
-      <button
-        type="button"
-        className="justify-self-start underline"
+      <Button
+        variant="link"
+        className="justify-self-start px-0"
         aria-expanded={showDetails}
         onClick={() => setShowDetails(!showDetails)}
       >
         {showDetails ? "Moins d'infos" : "Plus d'infos"}
-      </button>
+      </Button>
       {showDetails && (
         <dl className="grid grid-cols-[auto_1fr] gap-x-2 text-sm">
           <dt>Année</dt>
