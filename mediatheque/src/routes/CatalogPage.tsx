@@ -8,7 +8,7 @@ import { Panel } from "@/components/Panel";
 import { Spinner } from "@/components/Spinner";
 import { visibleBooks, type Filters } from "@/domain/filters";
 
-export default function App() {
+export function CatalogPage() {
   const [filters, setFilters] = useState<Filters>({ q: "", genre: "tous", sort: "title" });
   const query = useQuery(bookQueries.byGenre(filters.genre));
   const books = query.data ? visibleBooks(query.data, filters) : [];
