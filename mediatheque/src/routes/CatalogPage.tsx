@@ -1,33 +1,50 @@
-import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { useSearchParams } from "react-router";
 import { bookQueries } from "@/api/queries";
 import { BookGrid } from "@/components/BookGrid";
-import { CatalogFilters } from "@/components/CatalogFilters";
+import { CatalogFilters, type SearchChanges } from "@/components/CatalogFilters";
 import { ErrorView } from "@/components/ErrorView";
+import { Pagination } from "@/components/Pagination";
 import { Panel } from "@/components/Panel";
 import { Spinner } from "@/components/Spinner";
-import { visibleBooks, type Filters } from "@/domain/filters";
+import { DEFAULT_PARAMS, parseCatalogSearch } from "@/search";
 
 export function CatalogPage() {
-  const [filters, setFilters] = useState<Filters>({ q: "", genre: "tous", sort: "title" });
-  const query = useQuery(bookQueries.byGenre(filters.genre));
-  const books = query.data ? visibleBooks(query.data, filters) : [];
+  const [params, setParams] = useSearchParams();
+  const search = parseCatalogSearch(params);
+  const query = useQuery(bookQueries.list(search));
+
+  function changeSearch(changes: SearchChanges, { replace = false } = {}) {
+    setParams(
+      (prev) => {
+        for (const [key, value] of Object.entries(changes)) {
+          if (value === undefined || value === "" || value === DEFAULT_PARAMS[key]) prev.delete(key);
+          else prev.set(key, value);
+        }
+        return prev;
+      },
+      { replace },
+    );
+  }
 
   return (
     <Panel title="Catalogue">
-      <CatalogFilters
-        filters={filters}
-        onChange={(changes) => setFilters((previous) => ({ ...previous, ...changes }))}
-      />
+      {/* Le champ affiche la saisie brute : search.q est trimé, il effacerait l'espace en cours de frappe. */}
+      <CatalogFilters search={{ ...search, q: params.get("q") ?? "" }} onChange={changeSearch} />
       {query.isPending && <Spinner />}
       {query.isError && <ErrorView error={query.error} onRetry={() => query.refetch()} />}
       {query.isSuccess && (
-        <>
+        <div className={query.isPlaceholderData ? "grid gap-4 opacity-50" : "grid gap-4"}>
           <p>
-            {books.length} livre{books.length > 1 ? "s" : ""}
+            {query.data.items} livre{query.data.items > 1 ? "s" : ""}
           </p>
-          <BookGrid books={books} />
-        </>
+          <BookGrid books={query.data.data} />
+          <Pagination
+            page={search.page}
+            pages={query.data.pages}
+            onChange={(page) => changeSearch({ page: String(page) })}
+          />
+        </div>
       )}
     </Panel>
   );
